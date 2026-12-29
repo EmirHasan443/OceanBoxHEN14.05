@@ -25,7 +25,8 @@ Before opening the browser on your PS4, configure your network DNS settings to b
    * Open the PS4 **Internet Browser**.
    * Press the **OPTIONS** button on your controller, go to **Settings**, and select **Delete Cookies** and **Clear Website Data**.
 2. **Open OceanBoxHEN Host:**
-   * Enter your GitHub Pages host URL in the browser address bar (e.g., `EmirHasan443.github.io/OceanBox-HEN`).
+   * Press **OPTIONS** > **Enter URL**, and type the official host address:
+     `https://emirhasan443.github.io/OceanBoxHEN14.05/`
 3. **Cache for Offline Use:**
    * Wait until the page finishes loading and caching the host files (`OFFLINE CACHE` status).
    * Once cached, press **OPTIONS** and select **Add to Bookmarks** for instant access later without an internet connection.
