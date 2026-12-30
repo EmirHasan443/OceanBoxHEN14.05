@@ -431,6 +431,50 @@ window.addEventListener("error", function (e) {
 addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
 });
 })();
+
+////////////////////////
+  function sendOceanBoxNotification() {
+  setTimeout(function() {
+    var imgReq = new XMLHttpRequest();
+    imgReq.open("GET", "oceanbox.png?v=" + Date.now(), true);
+    imgReq.responseType = "arraybuffer";
+    imgReq.onload = function() {
+      if (imgReq.status === 200) {
+        var imgBytes = new Uint8Array(imgReq.response);
+        // حفظ الشعار مؤقتاً في ذاكرة المتصفح لتمريره للنظام
+        window.__OCEAN_ICON = imgBytes;
+      }
+      triggerPS4Notify("OceanBoxHEN is Started", "http://127.0.0");
+    };
+    imgReq.onerror = function() {
+      // في حال عدم توفر الصورة، يظهر الإشعار بأيقونة النظام الافتراضية
+      triggerPS4Notify("OceanBoxHEN is Started", "cxml://psnotification/tex_icon_system");
+    };
+    imgReq.send();
+  }, 3000);
+}
+
+function triggerPS4Notify(msgText, iconPath) {
+  try {
+    // إرسال أمر الإشعار عبر منفذ GoldHEN BinLoader (9090)
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "http://127.0.0.1:9090", true);
+    var payloadData = JSON.stringify({
+      type: "notify",
+      icon: iconPath,
+      text: msgText
+    });
+    xhr.send(payloadData);
+    if (typeof plog === "function") {
+      plog("OCEANBOX-NOTIFY", msgText);
+    }
+  } catch (e) {
+    if (typeof plog === "function") {
+      plog("OCEANBOX-NOTIFY-ERR", String(e));
+    }
+  }
+}
+  ///////////////////////////////
 </script>
 
 </body>
