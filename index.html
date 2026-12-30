@@ -475,6 +475,14 @@ function triggerPS4Notify(msgText, iconPath) {
   }
 }
   ///////////////////////////////
+
+window.applicationCache.addEventListener('cached', function() {
+    alert("تم حفظ الصفحة بنجاح! يمكنك فصل الإنترنت الآن.");
+}, false);
+window.applicationCache.addEventListener('updateready', function() {
+    alert("تم تحديث وحفظ الصفحة بنجاح! يمكنك فصل الإنترنت الآن.");
+}, false);
+  
 </script>
 
 </body>
