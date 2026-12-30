@@ -1,0 +1,437 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OceanBoxHEN PS4 14.05</title>
+
+<style>
+*,*::before,*::after{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
+
+html,body{height:100vh;width:100vw;overflow:hidden}
+html{background:#dcefff}
+body{
+position:relative;
+background:#eaf6ff;
+background:-webkit-radial-gradient(50% 18%,circle,#ffffff 0%,#e6f4ff 42%,#b9dcff 100%);
+background:radial-gradient(circle at 50% 18%,#ffffff 0%,#e6f4ff 42%,#b9dcff 100%);
+color:#0b3a82;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+font-weight:700;
+display:-webkit-flex;display:flex;
+-webkit-flex-direction:column;flex-direction:column;
+-webkit-align-items:center;align-items:center;
+-webkit-justify-content:center;justify-content:center;
+padding:12px 0;
+-webkit-font-smoothing:antialiased
+}
+
+/* ===== أمواج المحيط ===== */
+html::before,html::after{
+content:"";position:fixed;left:50%;bottom:-228vw;
+width:240vw;height:240vw;margin-left:-120vw;
+border-radius:44%;pointer-events:none;z-index:1;
+background:rgba(0,112,209,.16);
+-webkit-animation:spin 16s linear infinite;animation:spin 16s linear infinite
+}
+html::after{
+bottom:-229.5vw;border-radius:42%;
+background:rgba(56,189,248,.24);
+-webkit-animation-duration:23s;animation-duration:23s
+}
+
+/* ===== بريق سحري ===== */
+body::before,body::after{
+content:"";position:absolute;width:6px;height:6px;border-radius:50%;
+pointer-events:none;background:transparent
+}
+body::before{
+left:0;top:0;
+box-shadow:
+8vw 18vh 6px 0 #38bdf8,17vw 62vh 4px -1px #0070d1,12vw 84vh 8px 0 #7dd3fc,
+26vw 9vh 5px -1px #0070d1,31vw 44vh 6px -2px #38bdf8,70vw 13vh 7px 0 #38bdf8,
+78vw 52vh 4px -1px #0070d1,88vw 27vh 8px 0 #7dd3fc,93vw 71vh 5px -1px #38bdf8,
+66vw 80vh 6px -2px #0070d1,5vw 47vh 5px -2px #7dd3fc,83vw 6vh 4px -2px #0070d1;
+-webkit-animation:twinkle 2.8s ease-in-out infinite;animation:twinkle 2.8s ease-in-out infinite
+}
+/* فقاعات صاعدة */
+body::after{
+left:0;top:100vh;width:14px;height:14px;
+background:transparent;
+box-shadow:
+10vw 10vh 0 -2px rgba(56,189,248,.45),22vw 38vh 0 1px rgba(0,112,209,.22),
+36vw 70vh 0 -4px rgba(56,189,248,.5),64vw 22vh 0 -3px rgba(0,112,209,.3),
+76vw 55vh 0 2px rgba(56,189,248,.3),90vw 82vh 0 -2px rgba(0,112,209,.28);
+-webkit-animation:rise 11s linear infinite;animation:rise 11s linear infinite
+}
+
+.brand-logo,#Header,#card{position:relative;z-index:2}
+
+/* ===== الشعار ===== */
+.brand-logo{
+display:-webkit-flex;display:flex;
+-webkit-align-items:center;align-items:center;
+-webkit-justify-content:center;justify-content:center;
+-webkit-flex-shrink:0;flex-shrink:0;margin-bottom:8px;
+-webkit-animation:float 4s ease-in-out infinite;animation:float 4s ease-in-out infinite
+}
+.brand-logo::before{
+content:"";position:absolute;left:50%;top:50%;
+width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;
+background:-webkit-radial-gradient(circle,rgba(56,189,248,.45) 0%,rgba(56,189,248,0) 62%);
+background:radial-gradient(circle,rgba(56,189,248,.45) 0%,rgba(56,189,248,0) 62%);
+-webkit-animation:breathe 3s ease-in-out infinite;animation:breathe 3s ease-in-out infinite
+}
+.brand-logo img{position:relative;width:300px;height:120px;object-fit:contain}
+
+/* ===== العنوان ===== */
+#Header{text-align:center;margin-bottom:14px;padding:0 16px;-webkit-flex-shrink:0;flex-shrink:0;direction:ltr}
+#Header h1{
+font-size:38px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;line-height:1.25;
+color:#0b5fc4;
+background:-webkit-linear-gradient(left,#063a8c 0%,#0070d1 30%,#6fd3ff 50%,#0070d1 70%,#063a8c 100%);
+background-size:200% 100%;
+-webkit-background-clip:text;background-clip:text;
+-webkit-text-fill-color:transparent;
+-webkit-animation:shine 4s linear infinite;animation:shine 4s linear infinite
+}
+#Header h2{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#4a78b5;line-height:1.4}
+
+/* ===== البطاقة الزجاجية ===== */
+#card{
+width:92%;max-width:540px;height:330px;
+background:rgba(255,255,255,.82);
+border:1px solid #ffffff;border-radius:24px;
+box-shadow:0 18px 45px rgba(11,95,196,.18),0 0 0 1px rgba(0,112,209,.14);
+padding:16px 22px 14px;overflow:hidden;
+display:-webkit-flex;display:flex;
+-webkit-flex-direction:column;flex-direction:column;
+-webkit-flex-shrink:0;flex-shrink:0;margin-bottom:14px;
+-webkit-animation:fadeUp .7s ease both;animation:fadeUp .7s ease both
+}
+/* لمعة تمر على البطاقة */
+#card::after{
+content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;
+background:-webkit-linear-gradient(left,rgba(125,211,252,0),rgba(125,211,252,.22),rgba(125,211,252,0));
+-webkit-transform:translateX(-120%) skewX(-18deg);transform:translateX(-120%) skewX(-18deg);
+-webkit-animation:sweep 5s ease-in-out infinite;animation:sweep 5s ease-in-out infinite
+}
+
+#brand{
+display:-webkit-flex;display:flex;
+-webkit-align-items:center;align-items:center;
+-webkit-justify-content:space-between;justify-content:space-between;
+font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4a78b5;
+padding-bottom:12px;border-bottom:1px solid rgba(0,112,209,.14);
+width:100%;-webkit-flex-shrink:0;flex-shrink:0
+}
+.brand-left{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.brand-dot{
+width:10px;height:10px;border-radius:50%;margin:0 5px 0 10px;
+background:#0070d1;box-shadow:0 0 12px #0070d1;
+-webkit-animation:pulse 2s infinite ease-in-out;animation:pulse 2s infinite ease-in-out
+}
+#hdr-fw{color:#fff;background:#0070d1;border-radius:20px;padding:3px 12px}
+
+/* ===== شريط التقدم ===== */
+#bar{position:relative;overflow:hidden;height:5px;width:100%;border-radius:5px;background:#d6e9ff;margin-top:10px;-webkit-flex-shrink:0;flex-shrink:0;direction:ltr}
+#bar i{display:block;height:100%;width:0;background:#0070d1;-webkit-transition:width .6s ease;transition:width .6s ease}
+#bar::after{
+content:"";position:absolute;top:0;left:0;width:30%;height:100%;
+background:-webkit-linear-gradient(left,rgba(0,112,209,0),#38bdf8,rgba(0,112,209,0));
+-webkit-animation:slide 1.6s ease-in-out infinite;animation:slide 1.6s ease-in-out infinite
+}
+#bar.ok i{background:-webkit-linear-gradient(left,#0070d1,#38bdf8);box-shadow:0 0 10px rgba(56,189,248,.8)}
+#bar.bad i{background:#ef4444}
+#bar.ok::after,body.done #bar::after,body.fail #bar::after{display:none}
+
+.stage{
+-webkit-flex:1;flex:1;position:relative;
+display:-webkit-flex;display:flex;
+-webkit-flex-direction:column;flex-direction:column;
+-webkit-align-items:center;align-items:center;
+-webkit-justify-content:center;justify-content:center;
+padding:12px 0 0;width:100%;min-height:0
+}
+#wrap{
+width:100%;height:100%;-webkit-flex:1;flex:1;
+display:-webkit-flex;display:flex;
+-webkit-flex-direction:column;flex-direction:column;
+-webkit-align-items:center;align-items:center;min-height:0
+}
+#hdr-st{display:block;text-align:center;font-size:13px;font-weight:800;color:#0070d1;margin-bottom:6px;letter-spacing:.16em;text-transform:uppercase;min-height:18px;-webkit-flex-shrink:0;flex-shrink:0}
+#hdr-st.ok{color:#059669}
+#hdr-st.bad,#hdr-st.run{color:#0070d1}
+#hdr-st.fail{color:#dc2626}
+#log{
+display:block;width:100%;max-width:520px;text-align:center;direction:ltr;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,Courier,monospace;
+font-size:13px;line-height:1.5;padding:4px 12px;color:#27528f;min-height:24px;
+-webkit-flex-shrink:0;flex-shrink:0
+}
+#log *{display:inline}
+#log br{display:none}
+#log.ok{color:#047857}
+#log.bad,#log.warn{color:#0369a1}
+#log.fail{color:#dc2626}
+#log.dim{color:#6b87ad}
+
+/* ===== المؤشر الدوار ===== */
+.spinner-box{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-18px 0 0 -32px;z-index:10;pointer-events:none}
+.spinner{
+width:64px;height:64px;border-radius:50%;
+border:4px solid rgba(0,112,209,.12);
+border-top-color:#0070d1;border-right-color:#38bdf8;
+box-shadow:0 0 22px rgba(56,189,248,.45);
+-webkit-animation:spin .9s linear infinite;animation:spin .9s linear infinite
+}
+.spinner-box::before{
+content:"";position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;
+border:3px solid transparent;border-bottom-color:#38bdf8;border-left-color:#7dd3fc;
+-webkit-animation:spinBack 1.3s linear infinite;animation:spinBack 1.3s linear infinite
+}
+.spinner-box::after{
+content:"";position:absolute;top:27px;left:27px;width:10px;height:10px;border-radius:50%;
+background:#0070d1;box-shadow:0 0 14px 3px #7dd3fc;
+-webkit-animation:pulse 1.2s ease-in-out infinite;animation:pulse 1.2s ease-in-out infinite
+}
+
+#msg{
+display:none;width:100%;text-align:center;font-size:16px;font-weight:800;
+letter-spacing:.12em;text-transform:uppercase;color:#dc2626;
+background:#fff1f2;border:1px solid #fecaca;padding:18px 24px;border-radius:14px;
+-webkit-animation:fadeUp .35s ease both;animation:fadeUp .35s ease both
+}
+
+/* ===== شاشة النجاح ===== */
+#success{
+display:none;-webkit-flex-direction:column;flex-direction:column;
+-webkit-align-items:center;align-items:center;
+-webkit-justify-content:center;justify-content:center;
+text-align:center;height:100%;width:100%
+}
+#success-check{
+position:relative;width:76px;height:76px;margin-bottom:30px;border-radius:50%;
+background:-webkit-linear-gradient(315deg,#38bdf8 0%,#0070d1 100%);
+background:linear-gradient(135deg,#38bdf8 0%,#0070d1 100%);
+box-shadow:0 0 30px rgba(56,189,248,.7);
+display:-webkit-flex;display:flex;
+-webkit-align-items:center;align-items:center;
+-webkit-justify-content:center;justify-content:center;
+-webkit-animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) both;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) both
+}
+#success-check::before,#success-check::after{
+content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;border:2px solid #38bdf8;opacity:0;
+-webkit-animation:ripple 1.8s ease-out infinite;animation:ripple 1.8s ease-out infinite
+}
+#success-check::after{-webkit-animation-delay:.9s;animation-delay:.9s}
+#success-check svg{width:38px;height:38px;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#success-check polyline{stroke-dasharray:24;-webkit-animation:draw .5s ease .35s both;animation:draw .5s ease .35s both}
+#success-label{
+font-size:20px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#0b5fc4;
+text-shadow:0 0 16px rgba(56,189,248,.5);
+-webkit-animation:fadeUp .4s ease .2s both;animation:fadeUp .4s ease .2s both
+}
+
+#msgs{
+width:100%;height:32px;line-height:32px;text-align:center;direction:ltr;
+font-size:17px;font-weight:800;color:#0b3a82;white-space:nowrap;overflow:hidden;
+-webkit-flex-shrink:0;flex-shrink:0;margin-top:8px
+}
+
+body.done .spinner-box,body.fail .spinner-box,body.done #wrap,body.fail #wrap{display:none!important}
+body.done .brand-dot{background:#10b981;box-shadow:0 0 12px #10b981}
+body.fail .brand-dot{background:#ef4444;box-shadow:0 0 12px #ef4444}
+body.done #success{display:-webkit-flex!important;display:flex!important}
+body.fail #msg{display:block!important}
+
+#hdr-st.fail ~ #log{color:#dc2626}
+
+footer,#foot{font-size:16px;color:#0b5fc4;letter-spacing:.5px;background:#fff;display:inline-block;padding:7px 16px;border:1px solid #cfe4fb;border-radius:20px;-webkit-flex-shrink:0;flex-shrink:0}
+
+#b,#btn-hen,#payload-select,#btn-log,#out{display:none!important}
+
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@-webkit-keyframes spinBack{to{-webkit-transform:rotate(-360deg)}}
+@keyframes spinBack{to{transform:rotate(-360deg)}}
+@-webkit-keyframes popIn{0%{-webkit-transform:scale(0);opacity:0}100%{-webkit-transform:scale(1);opacity:1}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@-webkit-keyframes fadeUp{0%{opacity:0;-webkit-transform:translateY(12px)}100%{opacity:1;-webkit-transform:translateY(0)}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes pulse{0%,100%{opacity:1;-webkit-transform:scale(1)}50%{opacity:.45;-webkit-transform:scale(.8)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+@-webkit-keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@-webkit-keyframes rise{to{-webkit-transform:translateY(-195vh)}}
+@keyframes rise{to{transform:translateY(-195vh)}}
+@-webkit-keyframes float{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-7px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@-webkit-keyframes breathe{0%,100%{opacity:.4;-webkit-transform:scale(.85)}50%{opacity:1;-webkit-transform:scale(1.1)}}
+@keyframes breathe{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@-webkit-keyframes shine{from{background-position:200% 0}to{background-position:0 0}}
+@keyframes shine{from{background-position:200% 0}to{background-position:0 0}}
+@-webkit-keyframes sweep{0%,55%{-webkit-transform:translateX(-120%) skewX(-18deg)}100%{-webkit-transform:translateX(380%) skewX(-18deg)}}
+@keyframes sweep{0%,55%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(380%) skewX(-18deg)}}
+@-webkit-keyframes slide{from{-webkit-transform:translateX(-100%)}to{-webkit-transform:translateX(340%)}}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@-webkit-keyframes ripple{0%{opacity:.8;-webkit-transform:scale(1)}100%{opacity:0;-webkit-transform:scale(2)}}
+@keyframes ripple{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2)}}
+@-webkit-keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+</style>
+</head>
+
+<body>
+<div class="brand-logo">
+<img src="logo.png" alt="OceanBoxHEN">
+</div>
+
+<div id="Header">
+<h1>OceanBoxHEN</h1>
+<h2>Amir Hasan , @amirhasan443</h2>
+</div>
+
+<div id="card">
+<div id="brand">
+<div class="brand-left">
+<span class="brand-dot"></span>
+<span>Starting HEN</span>
+</div>
+<span id="hdr-fw">14.05</span>
+</div>
+
+<div id="bar"><i id="fill"></i></div>
+
+<div class="stage">
+<div id="wrap">
+<span id="hdr-st" class="st">READY</span>
+<div id="log"></div>
+</div>
+
+<div class="spinner-box">
+<div class="spinner"></div>
+</div>
+
+<div id="msg">Restart your console</div>
+
+<div id="success">
+<div id="success-check">
+<svg viewBox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+<div id="success-label">Jailbreak Successful</div>
+</div>
+</div>
+
+<div id="msgs">Please wait Downloading GoldHEN</div>
+</div>
+
+<div id="out"></div>
+
+<script src="main.js"></script>
+
+<script>
+(function () {
+var logEl = document.getElementById("log");
+var stEl = document.getElementById("hdr-st");
+var barEl = document.getElementById("bar");
+var fillEl = document.getElementById("fill");
+var btn = document.getElementById("b");
+var goldBtn = document.getElementById("btn-hen");
+var origPlog = window.plog;
+
+function setSt(text, cls) {
+if (!stEl) return;
+stEl.textContent = text;
+if (text === "FAIL") cls = "fail";
+stEl.className = "st" + (cls ? " " + cls : "");
+}
+
+function classFor(text) {
+if (/FAIL/i.test(text)) return "fail";
+if (/ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
+if (/RETRY|WARN|NO WIN/i.test(text)) return "warn";
+if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
+return "";
+}
+
+function addLine(text, forceCls) {
+if (!logEl) return;
+logEl.className = forceCls || classFor(text);
+logEl.textContent = text;
+}
+
+function statusFor(tag, detail) {
+var s = tag + " " + (detail || "");
+
+if (tag === "X1408S-DONE") {
+setSt("DONE", "ok");
+if (barEl) barEl.className = "ok";
+if (fillEl) fillEl.style.width = "100%";
+if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
+addLine("KEX  GoldHEN launched", "ok");
+return;
+}
+
+if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
+var isRetry = /RETRY|NOWIN/.test(tag);
+setSt(isRetry ? "RETRY" : "FAIL", isRetry ? "bad" : "fail");
+if (barEl) barEl.className = "bad";
+return;
+}
+
+if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
+setSt("KERNEL", "run");
+} else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
+setSt("KERNEL", "run");
+} else if (/^X1408S-/.test(tag)) {
+setSt("RUN", "run");
+}
+}
+
+window.plog = function (tag, detail) {
+try {
+if (origPlog) origPlog(tag, detail);
+} catch (e) {}
+
+var text = String(tag || "") +
+(detail === undefined || detail === null || detail === "" ? "" : "  " + String(detail));
+
+addLine(text);
+
+try {
+statusFor(String(tag || ""), detail);
+} catch (e) {}
+};
+
+try {
+window.__kexAttempt =
+(parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0) + 1;
+} catch (e) {
+window.__kexAttempt = 1;
+}
+
+var m = /PlayStation/.test(navigator.userAgent || "");
+setSt("READY", "");
+addLine("KEX  app " + (m ? "PS4 browser" : "browser") +
+"  //  attempt " + window.__kexAttempt, "dim");
+
+if (btn) {
+btn.addEventListener("click", function () {
+setSt("RUN", "run");
+addLine("KEX  ROOT pressed - wait, do not close or reload", "warn");
+});
+}
+
+window.addEventListener("error", function (e) {
+addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
+});
+})();
+</script>
+
+</body>
+</html>
