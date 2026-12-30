@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# v1.0 - OceanBoxHEN Offline
+
+CACHE:
+index.html
+goldhen.bin
+exploit.js
+payload.js
+logo.png
+
+NETWORK:
+*
